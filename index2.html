@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etioz - Portal de Contenidos para Pacientes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            etioz: {
+              blue: '#284B7A',
+              darkblue: '#1C3558',
+              green: '#2A6F54',
+              lightgreen: '#E8F5E9',
+              bg: '#F4F7F9'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-etioz-bg text-slate-800 font-sans h-screen flex flex-col overflow-hidden">
+
+  <!-- Header con Logo Oficial e Identidad para Pacientes -->
+  <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 shrink-0 z-20 shadow-sm">
+    <div class="flex items-center space-x-3">
+      <!-- Logo Oficial SVG Etioz (Tres aros entrelazados) -->
+      <div class="flex items-center gap-3">
+        <svg class="w-10 h-10" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Aro Superior Verde -->
+          <circle cx="50" cy="36" r="22" stroke="#2A6F54" stroke-width="7" fill="none"/>
+          <!-- Aro Inferior Izquierdo Azul -->
+          <circle cx="36" cy="62" r="22" stroke="#284B7A" stroke-width="7" fill="none"/>
+          <!-- Aro Inferior Derecho Verde Clarito -->
+          <circle cx="64" cy="62" r="22" stroke="#388E3C" stroke-width="7" fill="none"/>
+        </svg>
+        <div class="flex flex-col">
+          <span class="text-2xl font-bold tracking-wider text-etioz-blue leading-none">ETIOZ</span>
+          <span class="text-[10px] font-medium text-slate-500 uppercase tracking-widest mt-0.5">Portal de Salud Vascular</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicadores y Perfil del Paciente -->
+    <div class="flex items-center space-x-4">
+      <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-etioz-lightgreen text-etioz-green text-xs font-semibold border border-green-200">
+        <i class="fa-solid fa-heart-pulse text-sm animate-pulse"></i>
+        <span>Programa: Mi Presión Arterial Bajo Control</span>
+      </div>
+      <div class="h-6 w-px bg-slate-200 hidden md:block"></div>
+      
+      <div class="flex items-center gap-3">
+        <div class="text-right hidden sm:block">
+          <p class="text-xs font-bold text-slate-800">Hola, Carlos</p>
+          <p class="text-[11px] text-slate-500">Recién diagnosticado</p>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-etioz-blue text-white flex items-center justify-center font-bold text-sm shadow">
+          C
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cuerpo Principal -->
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Área de Contenido Principal (Video + Herramientas + Banner) -->
+    <main class="flex-1 flex flex-col overflow-y-auto bg-slate-100/70 custom-scrollbar">
+      
+      <!-- Contenedor del Reproductor y Ficha del Video -->
+      <div class="p-6 pb-4">
+        <div class="max-w-5xl mx-auto">
+          
+          <!-- Banner de Bienvenida y Contexto -->
+          <div class="mb-4 bg-gradient-to-r from-etioz-blue to-etioz-darkblue text-white p-4 rounded-xl shadow-sm flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-lightbulb text-yellow-300"></i>
+              </div>
+              <div>
+                <p class="text-xs text-blue-200 uppercase font-semibold tracking-wider">Aprende a tu ritmo</p>
+                <p class="text-sm font-medium">Este contenido está diseñado por médicos especialistas para acompañar tu día a día de forma sencilla.</p>
+              </div>
+            </div>
+            <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-medium hidden sm:inline-block">Módulo 1 de 4</span>
+          </div>
+
+          <!-- Player de Video -->
+          <div class="relative w-full aspect-video bg-slate-950 rounded-2xl overflow-hidden shadow-xl border border-slate-800 group">
+            <!-- Thumbnail del Video -->
+            <img src="http://googleusercontent.com/image_collection/image_retrieval/14729953391239158368_0" 
+                 alt="Doctor explicando la hipertensión al paciente" 
+                 class="w-full h-full object-cover opacity-75">
+
+            <!-- Botón de Play Central -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <button class="w-20 h-20 bg-etioz-green hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110">
+                <i class="fa-solid fa-play text-3xl ml-1"></i>
+              </button>
+            </div>
+
+            <!-- Controles del Video -->
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 flex flex-col gap-2">
+              <div class="w-full bg-slate-700/70 h-2 rounded-full overflow-hidden cursor-pointer">
+                <div class="bg-etioz-green h-full w-2/5 relative">
+                  <div class="absolute right-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-white rounded-full shadow-md"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-white text-xs pt-1">
+                <div class="flex items-center space-x-4">
+                  <button class="hover:text-emerald-400 transition"><i class="fa-solid fa-pause text-base"></i></button>
+                  <button class="hover:text-emerald-400 transition"><i class="fa-solid fa-volume-high text-base"></i></button>
+                  <span class="font-mono text-slate-300">06:40 / 12:15</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <span class="bg-slate-800/80 px-2 py-0.5 rounded text-[10px] text-emerald-400 font-semibold border border-slate-700">Subtítulos ES</span>
+                  <button class="hover:text-emerald-400 transition"><i class="fa-solid fa-expand text-base"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información del Video y Puntos Clave -->
+          <div class="mt-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-blue-50 text-etioz-blue border border-blue-100">
+                    Video 03
+                  </span>
+                  <span class="text-xs font-medium text-slate-500">Módulo 1: Entendiendo tu Diagnóstico</span>
+                </div>
+                <h1 class="text-xl font-bold text-slate-900">¿Qué significan exactamente tus números de presión arterial?</h1>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-2">
+                  <i class="fa-regular fa-bookmark text-slate-500"></i> Guardar Video
+                </button>
+                <button class="px-4 py-2 text-xs font-semibold text-white bg-etioz-blue hover:bg-etioz-darkblue rounded-xl transition shadow flex items-center gap-2">
+                  Siguiente Video <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Resumen educativo para el paciente -->
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <p class="font-bold text-etioz-blue mb-1"><i class="fa-solid fa-arrow-up text-red-500 mr-1"></i> Presión Sistólica (Alta)</p>
+                <p class="text-slate-600">Representa la fuerza cuando el corazón se contrae e impulsa la sangre.</p>
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <p class="font-bold text-etioz-blue mb-1"><i class="fa-solid fa-arrow-down text-blue-500 mr-1"></i> Presión Diastólica (Baja)</p>
+                <p class="text-slate-600">Representa la presión en las arterias cuando el corazón descansa entre latidos.</p>
+              </div>
+              <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <p class="font-bold text-etioz-green mb-1"><i class="fa-solid fa-bullseye text-green-500 mr-1"></i> Meta Frecuente</p>
+                <p class="text-slate-600">Para la mayoría de los adultos, el objetivo general es estar por debajo de 130/80 mmHg.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN DE HERRAMIENTAS Y MATERIALES DESCARGABLES DEL PACIENTE -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-folder-open text-etioz-green"></i> Herramientas Descargables de este Módulo
+              </h2>
+              <span class="text-xs text-slate-500">Formatos listos para imprimir o guardar</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              
+              <!-- Descargable 1 -->
+              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-etioz-green transition group">
+                <div class="flex items-start justify-between mb-2">
+                  <div class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-file-pdf"></i>
+                  </div>
+                  <span class="text-[10px] bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded">PDF • 1.2 MB</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-800 group-hover:text-etioz-green transition">Diario de Registro de Presión Arterial</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3 line-clamp-2">Tabla semanal para anotar tus mediciones de la mañana y la noche antes de tu cita.</p>
+                <a href="#" class="w-full py-2 bg-slate-50 hover:bg-etioz-lightgreen text-slate-700 hover:text-etioz-green font-semibold text-xs rounded-lg transition border border-slate-200 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-download"></i> Descargar Plantilla
+                </a>
+              </div>
+
+              <!-- Descargable 2 -->
+              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-etioz-green transition group">
+                <div class="flex items-start justify-between mb-2">
+                  <div class="w-10 h-10 rounded-lg bg-emerald-50 text-etioz-green flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-carrot"></i>
+                  </div>
+                  <span class="text-[10px] bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded">Guía PDF</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-800 group-hover:text-etioz-green transition">Guía Rápida: Reduciendo el Sodio en Casa</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3 line-clamp-2">Lista práctica de alimentos permitidos, condimentos sustitutos y consejos de cocina.</p>
+                <a href="#" class="w-full py-2 bg-slate-50 hover:bg-etioz-lightgreen text-slate-700 hover:text-etioz-green font-semibold text-xs rounded-lg transition border border-slate-200 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-download"></i> Descargar Guía
+                </a>
+              </div>
+
+              <!-- Descargable 3 -->
+              <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-etioz-green transition group">
+                <div class="flex items-start justify-between mb-2">
+                  <div class="w-10 h-10 rounded-lg bg-blue-50 text-etioz-blue flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                  </div>
+                  <span class="text-[10px] bg-slate-100 text-slate-600 font-semibold px-2 py-0.5 rounded">Hoja de Trabajo</span>
+                </div>
+                <h3 class="text-sm font-bold text-slate-800 group-hover:text-etioz-green transition">Checklist para tu Próxima Cita Médica</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3 line-clamp-2">Preguntas clave que debes hacerle a tu médico sobre tus medicamentos y dudas.</p>
+                <a href="#" class="w-full py-2 bg-slate-50 hover:bg-etioz-lightgreen text-slate-700 hover:text-etioz-green font-semibold text-xs rounded-lg transition border border-slate-200 flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-download"></i> Descargar Checklist
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="flex-1"></div>
+
+      <!-- BANNER DE PATROCINIO FARMACÉUTICO -->
+      <div class="p-6 pt-2">
+        <div class="max-w-5xl mx-auto bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          
+          <div class="flex items-center space-x-4">
+            <!-- Insignia del Laboratorio Patrocinador -->
+            <div class="w-12 h-12 rounded-xl bg-etioz-blue text-white flex items-center justify-center text-xl shrink-0 font-bold shadow-md">
+              <i class="fa-solid fa-capsules"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-blue-50 text-etioz-blue border border-blue-100">
+                  Patrocinador de la Iniciativa
+                </span>
+                <span class="text-xs text-slate-400">• Laboratorios CardioSalud</span>
+              </div>
+              <p class="text-xs font-medium text-slate-700 mt-1">
+                Comprometidos con la educación y adherencia al tratamiento del paciente con hipertensión arterial.
+              </p>
+            </div>
+          </div>
+
+          <a href="#" class="shrink-0 px-4 py-2 bg-etioz-blue hover:bg-etioz-darkblue text-white text-xs font-semibold rounded-xl transition shadow flex items-center gap-2">
+            Programa de Apoyo al Paciente <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          </a>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Menú Lateral Derecha (Organización por Módulos para Pacientes) -->
+    <aside class="w-80 md:w-96 bg-white border-l border-slate-200 flex flex-col shrink-0 shadow-sm">
+      
+      <!-- Cabecera del Portal de Contenidos -->
+      <div class="p-4 border-b border-slate-200 bg-slate-50/70">
+        <span class="text-[11px] font-bold text-etioz-green uppercase tracking-wider">Plan de Aprendizaje</span>
+        <h2 class="font-bold text-slate-900 text-base">Mi Ruta de Salud Vascular</h2>
+        <p class="text-xs text-slate-500 mt-0.5">15 Videos explicativos para pacientes</p>
+        
+        <!-- Barra de Progreso del Paciente -->
+        <div class="mt-3">
+          <div class="flex justify-between text-xs text-slate-600 mb-1">
+            <span>Tu avance general</span>
+            <span class="font-bold text-etioz-green">20% completado</span>
+          </div>
+          <div class="w-full bg-slate-200 rounded-full h-2">
+            <div class="bg-etioz-green h-2 rounded-full w-[20%]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista Scrollable de Módulos y Videos -->
+      <div class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-slate-100">
+        
+        <!-- MÓDULO 1 -->
+        <div class="bg-slate-50/50 p-2.5 px-4 text-xs font-bold text-slate-700 uppercase tracking-wider flex justify-between items-center">
+          <span>Módulo 1: Entendiendo tu Diagnóstico</span>
+          <span class="text-[10px] font-normal text-slate-400">3 / 4 visto</span>
+        </div>
+
+        <!-- Video 1 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-etioz-green flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 01</p>
+            <p class="text-sm font-medium text-slate-700 truncate group-hover:text-etioz-blue">¡Hola! ¿Qué significa tener hipertensión?</p>
+            <span class="text-[11px] text-slate-400">08 min</span>
+          </div>
+        </button>
+
+        <!-- Video 2 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-etioz-green flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 02</p>
+            <p class="text-sm font-medium text-slate-700 truncate group-hover:text-etioz-blue">Mitos y realidades sobre la presión alta</p>
+            <span class="text-[11px] text-slate-400">10 min</span>
+          </div>
+        </button>
+
+        <!-- Video 3 (Activo) -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 bg-blue-50/80 border-l-4 border-etioz-blue transition">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-etioz-blue text-white flex items-center justify-center text-xs shrink-0 shadow-sm">
+            <i class="fa-solid fa-play text-[9px]"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-etioz-blue">En reproducción</p>
+            <p class="text-sm font-bold text-slate-900 truncate">¿Qué significan tus números de presión?</p>
+            <span class="text-[11px] text-etioz-blue font-medium">12 min</span>
+          </div>
+        </button>
+
+        <!-- Video 4 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">04</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 04</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">¿Por qué la hipertensión se llama "silenciosa"?</p>
+            <span class="text-[11px] text-slate-400">09 min</span>
+          </div>
+        </button>
+
+
+        <!-- MÓDULO 2 -->
+        <div class="bg-slate-50/50 p-2.5 px-4 text-xs font-bold text-slate-700 uppercase tracking-wider flex justify-between items-center mt-2">
+          <span>Módulo 2: Hábitos y Alimentación</span>
+          <span class="text-[10px] font-normal text-slate-400">0 / 4 visto</span>
+        </div>
+
+        <!-- Video 5 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">05</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 05</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Dieta DASH: Comer rico con menos sal</p>
+            <span class="text-[11px] text-slate-400">14 min</span>
+          </div>
+        </button>
+
+        <!-- Video 6 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">06</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 06</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Actividad física segura desde casa</p>
+            <span class="text-[11px] text-slate-400">11 min</span>
+          </div>
+        </button>
+
+        <!-- Video 7 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">07</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 07</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Estrés y presión arterial: Cómo relajarte</p>
+            <span class="text-[11px] text-slate-400">13 min</span>
+          </div>
+        </button>
+
+
+        <!-- MÓDULO 3 -->
+        <div class="bg-slate-50/50 p-2.5 px-4 text-xs font-bold text-slate-700 uppercase tracking-wider flex justify-between items-center mt-2">
+          <span>Módulo 3: Medicamentos y Adherencia</span>
+          <span class="text-[10px] font-normal text-slate-400">0 / 4 visto</span>
+        </div>
+
+        <!-- Video 8 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">08</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 08</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">¿Cómo actúan tus medicamentos en el cuerpo?</p>
+            <span class="text-[11px] text-slate-400">15 min</span>
+          </div>
+        </button>
+
+        <!-- Video 9 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">09</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 09</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Trucos prácticos para no olvidar tus dosis</p>
+            <span class="text-[11px] text-slate-400">09 min</span>
+          </div>
+        </button>
+
+        <!-- Video 10 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">10</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 10</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Efectos secundarios: Cuándo consultar al médico</p>
+            <span class="text-[11px] text-slate-400">12 min</span>
+          </div>
+        </button>
+
+
+        <!-- MÓDULO 4 -->
+        <div class="bg-slate-50/50 p-2.5 px-4 text-xs font-bold text-slate-700 uppercase tracking-wider flex justify-between items-center mt-2">
+          <span>Módulo 4: Monitoreo en Casa y Control</span>
+          <span class="text-[10px] font-normal text-slate-400">0 / 5 visto</span>
+        </div>
+
+        <!-- Video 11 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">11</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 11</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Cómo elegir y validar tu tensiómetro digital</p>
+            <span class="text-[11px] text-slate-400">10 min</span>
+          </div>
+        </button>
+
+        <!-- Video 12 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">12</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 12</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Paso a paso para medir la presión en casa</p>
+            <span class="text-[11px] text-slate-400">08 min</span>
+          </div>
+        </button>
+
+        <!-- Video 13 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">13</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 13</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Señales de alarma: Cuándo acudir a urgencias</p>
+            <span class="text-[11px] text-slate-400">07 min</span>
+          </div>
+        </button>
+
+        <!-- Video 14 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">14</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 14</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Preparando tu diario para la consulta</p>
+            <span class="text-[11px] text-slate-400">09 min</span>
+          </div>
+        </button>
+
+        <!-- Video 15 -->
+        <button class="w-full text-left p-3.5 flex items-start gap-3 hover:bg-slate-50 transition group">
+          <div class="mt-0.5 w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs shrink-0">15</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-semibold text-slate-400">Video 15</p>
+            <p class="text-sm font-medium text-slate-800 truncate group-hover:text-etioz-blue">Viviendo una vida plena y activa con hipertensión</p>
+            <span class="text-[11px] text-slate-400">11 min</span>
+          </div>
+        </button>
+
+      </div>
+    </aside>
+
+  </div>
+
+</body>
+</html>
